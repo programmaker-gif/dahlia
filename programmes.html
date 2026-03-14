@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Programmes | Dahlia Language Centre</title>
+  <meta name="description" content="Explore our language programmes: International English, IELTS Preparation, Business English, Academic English, and English Workshops.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    /* الأنماط الأساسية - نفسها في جميع الصفحات */
+    :root {
+      --color-primary: #E67E22;
+      --color-secondary: #27AE60;
+      --color-accent: #3498DB;
+      --color-bg: #F8F9FA;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    
+    /* Navigation - نفسها في جميع الصفحات */
+    .navbar {
+      background: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo img { height: 50px; }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--color-text);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-menu a:hover { color: var(--color-primary); }
+    .nav-menu a.active { color: var(--color-primary); }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(39, 174, 96, 0.9), rgba(46, 204, 113, 0.9));
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      margin-top: 70px;
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      font-family: var(--font-heading);
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Programme Filter */
+    .programme-filter {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin: -30px auto 40px;
+      max-width: 900px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      padding: 10px 25px;
+      background: var(--color-bg);
+      border: none;
+      border-radius: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .filter-btn.active {
+      background: var(--color-primary);
+      color: white;
+    }
+    .filter-btn:hover:not(.active) {
+      background: #e0e0e0;
+    }
+    .filter-info {
+      text-align: center;
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+    }
+    
+    /* Programme Cards */
+    .programme-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    .programme-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+    .programme-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+    .programme-image {
+      height: 200px;
+      overflow: hidden;
+    }
+    .programme-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .programme-card:hover .programme-image img {
+      transform: scale(1.1);
+    }
+    .programme-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--color-primary);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .programme-content {
+      padding: 25px;
+    }
+    .programme-content h3 {
+      margin-bottom: 10px;
+      color: var(--color-text);
+    }
+    .programme-content p {
+      color: var(--color-text-light);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .programme-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+    }
+    .meta-item i {
+      color: var(--color-primary);
+    }
+    
+    /* Programme Details */
+    .programme-details {
+      background: white;
+      border-radius: 15px;
+      padding: 50px;
+      margin-bottom: 60px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .details-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .details-header h2 {
+      font-size: 2.5rem;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+    .detail-item h4 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      color: var(--color-text);
+    }
+    .detail-item h4 i {
+      color: var(--color-primary);
+    }
+    .detail-item ul {
+      list-style: none;
+      padding-left: 25px;
+    }
+    .detail-item li {
+      margin-bottom: 10px;
+      color: var(--color-text-light);
+      position: relative;
+    }
+    .detail-item li::before {
+      content: "✓";
+      position: absolute;
+      left: -25px;
+      color: var(--color-secondary);
+      font-weight: bold;
+    }
+    
+    /* How to Apply Section */
+    .how-to-apply {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 20px;
+      padding: 60px;
+      margin-bottom: 60px;
+    }
+    .apply-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .apply-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .apply-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    .apply-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--color-primary), #F39C12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: white;
+      font-size: 25px;
+    }
+    .apply-card:nth-child(2) .apply-icon {
+      background: linear-gradient(135deg, var(--color-secondary), #2ECC71);
+    }
+    .apply-card:nth-child(3) .apply-icon {
+      background: linear-gradient(135deg, var(--color-accent), #5DADE2);
+    }
+    .apply-card h3 {
+      margin-bottom: 15px;
+      color: var(--color-text);
+    }
+    .apply-card p {
+      color: var(--color-text-light);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    /* Required Documents */
+    .documents-section {
+      background: white;
+      border-radius: 15px;
+      padding: 50px;
+      margin-bottom: 60px;
+    }
+    .documents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+    .documents-list h4 {
+      margin-bottom: 20px;
+      color: var(--color-primary);
+    }
+    .documents-list ul {
+      list-style: none;
+    }
+    .documents-list li {
+      margin-bottom: 12px;
+      color: var(--color-text-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .documents-list li i {
+      color: var(--color-secondary);
+      margin-top: 5px;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--color-primary);
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(230, 126, 34, 0.2);
+    }
+    .btn-full {
+      width: 100%;
+      text-align: center;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+      margin-top: 10px;
+    }
+    .btn-secondary:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+    
+    /* Footer */
+    .footer {
+      background: #333;
+      color: white;
+      padding: 60px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-col p, .footer-col li {
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+    .footer-col a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover {
+      color: var(--color-primary);
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #444;
+      color: #888;
+    }
+    
+    /* Mobile Styles */
+    @media (max-width: 992px) {
+      .programme-cards { grid-template-columns: repeat(2, 1fr); }
+      .details-grid, .documents-grid { grid-template-columns: 1fr; }
+      .apply-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 768px) {
+      .programme-cards, .apply-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      
+      .page-header { padding: 100px 0 40px; }
+      .page-header h1 { font-size: 2.5rem; }
+      
+      .programme-details, .documents-section { padding: 30px; }
+      .how-to-apply { padding: 40px 20px; }
+      
+      /* Mobile Menu */
+      .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        z-index: 1001;
+      }
+      .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: var(--color-text);
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="https://dahlia.edu.my/wp-content/uploads/2017/11/dahlia-language-centre-small_logo.png" alt="Dahlia Language Centre">
+      </a>
+      
+      <div class="menu-toggle" id="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programmes.html" class="active">Programmes</a></li>
+        <li><a href="fees.html">Fees</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Our Programmes</h1>
+      <p>Choose from our wide range of language and professional programmes</p>
+    </div>
+  </header>
+
+  <!-- Programme Filter -->
+  <div class="container">
+    <div class="programme-filter">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All Programmes</button>
+        <button class="filter-btn" data-filter="english">English Programmes</button>
+        <button class="filter-btn" data-filter="bahasa">Bahasa Melayu</button>
+        <button class="filter-btn" data-filter="exam">Exam Preparation</button>
+        <button class="filter-btn" data-filter="professional">Professional</button>
+        <button class="filter-btn" data-filter="workshops">Workshops</button>
+      </div>
+      <p class="filter-info">Click on any programme below to view detailed information</p>
+    </div>
+  </div>
+
+  <!-- Programme Cards -->
+  <section class="section">
+    <div class="container">
+      <div class="programme-cards">
+        <!-- International English -->
+        <div class="programme-card" data-category="english">
+          <div class="programme-image" style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&q=80" alt="International English">
+            <span class="programme-badge" style="background: var(--color-primary);">Popular</span>
+          </div>
+          <div class="programme-content">
+            <h3>Dahlia International English</h3>
+            <p>Accelerated language learning for rapid skill improvement through immersive study. Perfect for students who want to improve their English quickly.</p>
+            <div class="programme-meta">
+              <span class="meta-item"><i class="fas fa-clock"></i> 1-12 months</span>
+              <span class="meta-item"><i class="fas fa-users"></i> Small classes</span>
+            </div>
+            <a href="#international-details" class="btn btn-full">View Details</a>
+          </div>
+        </div>
+        
+        <!-- IELTS Preparation -->
+        <div class="programme-card" data-category="exam english">
+          <div class="programme-image" style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&q=80" alt="IELTS Preparation">
+            <span class="programme-badge" style="background: var(--color-accent);">Exam Prep</span>
+          </div>
+          <div class="programme-content">
+            <h3>IELTS Preparation</h3>
+            <p>Exam-focused training covering all aspects of the International English Language Testing System. Comprehensive preparation for academic and general training.</p>
+            <div class="programme-meta">
+              <span class="meta-item"><i class="fas fa-chart-line"></i> Score improvement</span>
+              <span class="meta-item"><i class="fas fa-book"></i> Practice tests</span>
+            </div>
+            <a href="#ielts-details" class="btn btn-full">View Details</a>
+          </div>
+        </div>
+        
+        <!-- Academic English -->
+        <div class="programme-card" data-category="english">
+          <div class="programme-image" style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="Academic English">
+            <span class="programme-badge" style="background: var(--color-secondary);">Academic</span>
+          </div>
+          <div class="programme-content">
+            <h3>English for Academic Purposes</h3>
+            <p>Specialized program addressing essential language skills for academic success. Ideal for students planning to study at universities.</p>
+            <div class="programme-meta">
+              <span class="meta-item"><i class="fas fa-graduation-cap"></i> University prep</span>
+              <span class="meta-item"><i class="fas fa-file-alt"></i> Research skills</span>
+            </div>
+            <a href="#academic-details" class="btn btn-full">View Details</a>
+          </div>
+        </div>
+        
+        <!-- Business English -->
+        <div class="programme-card" data-category="english professional">
+          <div class="programme-image" style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&q=80" alt="Business English">
+            <span class="programme-badge" style="background: #FF9800;">Professional</span>
+          </div>
+          <div class="programme-content">
+            <h3>Business English</h3>
+            <p>Targeted instruction emphasizing professional communication skills and etiquette. Enhance your career prospects with business-specific language skills.</p>
+            <div class="programme-meta">
+              <span class="meta-item"><i class="fas fa-briefcase"></i> Career focus</span>
+              <span class="meta-item"><i class="fas fa-handshake"></i> Networking</span>
+            </div>
+            <a href="#business-details" class="btn btn-full">View Details</a>
+          </div>
+        </div>
+        
+        <!-- Young Learners -->
+        <div class="programme-card" data-category="english">
+          <div class="programme-image" style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="Young Learners">
+            <span class="programme-badge" style="background: var(--color-secondary);">Kids Program</span>
+          </div>
+          <div class="programme-content">
+            <h3>Young Learners</h3>
+            <p>The Kids English Program is designed to develop the learning of the English Language efficiently and effectively. It does this by using the proven communicative approach to language learning, making lessons lively and highly interactive with a wide range of activities that include classwork, homework, role play, class simulation, experiments, numeracy exposure and daily evaluation. These activities are geared to challenge the ability of students while allowing them to have fun while improving their English.</p>
+            <div class="programme-meta">
+              <span class="meta-item"><i class="fas fa-child"></i> Ages 6-12</span>
+              <span class="meta-item"><i class="fas fa-smile"></i> Fun learning</span>
+            </div>
+            <a href="#young-learners-details" class="btn btn-full">View Details</a>
+          </div>
+        </div>
+        
+        <!-- Intensive Bahasa Melayu -->
+        <div class="programme-card" data-category="bahasa">
+          <div class="programme-image" style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=500&q=80" alt="Intensive Bahasa Melayu">
+            <span class="programme-badge" style="background: #E74C3C;">Language Course</span>
+          </div>
+          <div class="programme-content">
+            <h3>Intensive Bahasa Melayu</h3>
+            <p>Our Intensive Bahasa Melayu is designed to provide expats an introduction to Malay sentence structure, grammar, pronunciation and intonation and help them achieve a workable ability to converse in typical Malaysian life settings. Course topics covered in this course will expose students to a wide range of vocabulary related to work, leisure, and day to day activities.</p>
+            <div class="programme-meta">
+              <span class="meta-item"><i class="fas fa-language"></i> Malay Language</span>
+              <span class="meta-item"><i class="fas fa-users"></i> For Expats</span>
+            </div>
+            <a href="#bahasa-melayu-details" class="btn btn-full">View Details</a>
+          </div>
+        </div>
+        
+        <!-- English Workshops -->
+        <div class="programme-card" data-category="workshops">
+          <div class="programme-image" style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80" alt="English Workshops">
+            <span class="programme-badge" style="background: #9C27B0;">Workshops</span>
+          </div>
+          <div class="programme-content">
+            <h3>English Workshops</h3>
+            <p>Interactive sessions for practical language application. Foster a balance of fun and learning to enhance overall proficiency and ensure effective learning outcomes.</p>
+            <div class="programme-meta">
+              <span class="meta-item"><i class="fas fa-hands-helping"></i> Interactive</span>
+              <span class="meta-item"><i class="fas fa-gamepad"></i> Fun learning</span>
+            </div>
+            <a href="#workshops-details" class="btn btn-full">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programme Details Section -->
+  <section id="international-details" class="section" style="background: #f8f9fa;">
+    <div class="container">
+      <div class="programme-details">
+        <div class="details-header">
+          <h2>Dahlia International English</h2>
+          <p style="color: var(--color-text-light);">Accelerated language learning for rapid skill improvement</p>
+        </div>
+        
+        <div class="details-grid">
+          <div class="detail-item">
+            <h4><i class="fas fa-bullseye"></i> Programme Objectives</h4>
+            <ul>
+              <li>Develop comprehensive English language proficiency</li>
+              <li>Improve listening, speaking, reading, and writing skills</li>
+              <li>Build vocabulary and grammar knowledge</li>
+              <li>Enhance pronunciation and fluency</li>
+              <li>Prepare for real-world communication situations</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-calendar-alt"></i> Programme Structure</h4>
+            <ul>
+              <li>Flexible duration: 1 month to 12 months</li>
+              <li>4 hours of classes per day</li>
+              <li>Guaranteed 20 school-days per term</li>
+              <li>Up to 80 hours of class time per term</li>
+              <li>Monthly intakes available</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-chalkboard-teacher"></i> Teaching Methodology</h4>
+            <ul>
+              <li>Communicative language teaching approach</li>
+              <li>Interactive classroom activities</li>
+              <li>Multimedia learning resources</li>
+              <li>Regular progress assessments</li>
+              <li>Personalized feedback and support</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-award"></i> Learning Outcomes</h4>
+            <ul>
+              <li>Certificate upon completion of each level</li>
+              <li>Improved confidence in English communication</li>
+              <li>Enhanced academic and professional opportunities</li>
+              <li>Better understanding of English-speaking cultures</li>
+              <li>Preparation for international exams (if applicable)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="admission.html" class="btn" style="padding: 15px 40px; font-size: 1.1rem;">Apply for This Programme</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Young Learners Details Section -->
+  <section id="young-learners-details" class="section" style="background: #f8f9fa;">
+    <div class="container">
+      <div class="programme-details">
+        <div class="details-header">
+          <h2>Young Learners</h2>
+          <p style="color: var(--color-text-light);">The Kids English Program for efficient and effective language development</p>
+        </div>
+        
+        <div class="details-grid">
+          <div class="detail-item">
+            <h4><i class="fas fa-bullseye"></i> Programme Objectives</h4>
+            <ul>
+              <li>Develop English language proficiency efficiently and effectively</li>
+              <li>Use communicative approach to language learning</li>
+              <li>Make lessons lively and highly interactive</li>
+              <li>Challenge students' abilities while having fun</li>
+              <li>Build strong foundation in English communication</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-calendar-alt"></i> Programme Structure</h4>
+            <ul>
+              <li>Designed for young learners (Ages 6-12)</li>
+              <li>Interactive and engaging classroom activities</li>
+              <li>Balanced mix of classwork and homework</li>
+              <li>Daily evaluation to track progress</li>
+              <li>Age-appropriate learning materials</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-chalkboard-teacher"></i> Teaching Methodology</h4>
+            <ul>
+              <li>Proven communicative approach to language learning</li>
+              <li>Role play and class simulation activities</li>
+              <li>Hands-on experiments and practical exercises</li>
+              <li>Numeracy exposure integrated with language learning</li>
+              <li>Fun-based learning activities</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-award"></i> Learning Activities</h4>
+            <ul>
+              <li>Interactive classwork and engaging homework</li>
+              <li>Role play scenarios for practical communication</li>
+              <li>Class simulations for real-world practice</li>
+              <li>Experiments to enhance understanding</li>
+              <li>Daily evaluation and progress tracking</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="admission.html" class="btn" style="padding: 15px 40px; font-size: 1.1rem;">Apply for This Programme</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intensive Bahasa Melayu Details Section -->
+  <section id="bahasa-melayu-details" class="section" style="background: #f8f9fa;">
+    <div class="container">
+      <div class="programme-details">
+        <div class="details-header">
+          <h2>Intensive Bahasa Melayu</h2>
+          <p style="color: var(--color-text-light);">Introduction to Malay language for expats in Malaysia</p>
+        </div>
+        
+        <div class="details-grid">
+          <div class="detail-item">
+            <h4><i class="fas fa-bullseye"></i> Programme Objectives</h4>
+            <ul>
+              <li>Provide introduction to Malay sentence structure and grammar</li>
+              <li>Develop proper pronunciation and intonation skills</li>
+              <li>Achieve workable ability to converse in typical Malaysian life settings</li>
+              <li>Build vocabulary for work, leisure, and daily activities</li>
+              <li>Enable effective communication with local community</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-calendar-alt"></i> Programme Structure</h4>
+            <ul>
+              <li>Designed specifically for expats living in Malaysia</li>
+              <li>Comprehensive coverage of basic Malay grammar</li>
+              <li>Focus on practical conversation skills</li>
+              <li>Real-life situational dialogues and practice</li>
+              <li>Progressive learning from basic to intermediate level</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-chalkboard-teacher"></i> Teaching Methodology</h4>
+            <ul>
+              <li>Communicative approach to language learning</li>
+              <li>Interactive speaking and listening exercises</li>
+              <li>Pronunciation drills and intonation practice</li>
+              <li>Vocabulary building through contextual learning</li>
+              <li>Practical conversation scenarios</li>
+            </ul>
+          </div>
+          
+          <div class="detail-item">
+            <h4><i class="fas fa-award"></i> Course Topics</h4>
+            <ul>
+              <li>Malay sentence structure fundamentals</li>
+              <li>Essential grammar rules and usage</li>
+              <li>Vocabulary for workplace communication</li>
+              <li>Language for leisure activities and socializing</li>
+              <li>Day-to-day conversational expressions</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="admission.html" class="btn" style="padding: 15px 40px; font-size: 1.1rem;">Apply for This Programme</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Apply Section -->
+  <section class="section">
+    <div class="container">
+      <div class="how-to-apply">
+        <div style="text-align: center; margin-bottom: 50px;">
+          <h2 style="color: var(--color-primary); margin-bottom: 15px;">How to Apply</h2>
+          <p style="color: var(--color-text-light); max-width: 600px; margin: 0 auto;">Three simple ways to start your language journey with us</p>
+        </div>
+        
+        <div class="apply-grid">
+          <div class="apply-card">
+            <div class="apply-icon">
+              <i class="fas fa-laptop"></i>
+            </div>
+            <h3>1. Apply Online</h3>
+            <p>Fill out our online application form and submit your documents digitally.</p>
+            <a href="admission.html" class="btn btn-secondary">Apply Online</a>
+          </div>
+          
+          <div class="apply-card">
+            <div class="apply-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h3>2. Apply By Email</h3>
+            <p>Send your application documents to infodahlia@edu.my</p>
+            <a href="mailto:infodahlia@edu.my" class="btn btn-secondary">Email Us</a>
+          </div>
+          
+          <div class="apply-card">
+            <div class="apply-icon">
+              <i class="fas fa-building"></i>
+            </div>
+            <h3>3. Apply In Person</h3>
+            <p>Visit our centre in Kuala Lumpur to apply directly.</p>
+            <a href="contact.html" class="btn btn-secondary">Visit Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Required Documents -->
+  <section class="section">
+    <div class="container">
+      <div class="documents-section">
+        <div style="text-align: center; margin-bottom: 40px;">
+          <h2 style="color: var(--color-primary);">Required Documents for Application</h2>
+        </div>
+        
+        <div class="documents-grid">
+          <div class="documents-list">
+            <h4>For All Applicants</h4>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> Completed application form</li>
+              <li><i class="fas fa-check-circle"></i> Copy of passport (all pages)</li>
+              <li><i class="fas fa-check-circle"></i> 4 passport-sized photos</li>
+              <li><i class="fas fa-check-circle"></i> Proof of educational qualifications</li>
+            </ul>
+          </div>
+          
+          <div class="documents-list">
+            <h4>For Visa Applicants</h4>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> Passport valid for at least 2 years</li>
+              <li><i class="fas fa-check-circle"></i> Certified academic certificates</li>
+              <li><i class="fas fa-check-circle"></i> English translations of documents</li>
+              <li><i class="fas fa-check-circle"></i> Medical screening form (upon arrival)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+          <p style="color: var(--color-text-light);">Need help with your application? <a href="contact.html" style="color: var(--color-primary);">Contact our admissions team</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="https://dahlia.edu.my/wp-content/uploads/2017/11/dahlia-language-centre-small_logo.png" alt="Logo" style="height: 40px; margin-bottom: 20px;">
+          <p>Let language take you further. Your trusted partner in language education since 2011.</p>
+          <div style="margin-top: 20px;">
+            <a href="https://www.facebook.com/share/17xb5UMx2h/" target="_blank" style="color: #ccc; margin-right: 15px;"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/gaafarmahammd?igsh=eWhqamJ6cnp1NWlz" target="_blank" style="color: #ccc;"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul style="list-style: none;">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="programmes.html">Programmes</a></li>
+            <li><a href="fees.html">Fees</a></li>
+            <li><a href="admission.html">Admission</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Programmes</h4>
+          <ul style="list-style: none;">
+            <li><a href="programmes.html#international-details">International English</a></li>
+            <li><a href="programmes.html#ielts-details">IELTS Preparation</a></li>
+            <li><a href="programmes.html#academic-details">Academic English</a></li>
+            <li><a href="programmes.html#business-details">Business English</a></li>
+            <li><a href="programmes.html#young-learners-details">Young Learners</a></li>
+            <li><a href="programmes.html#bahasa-melayu-details">Intensive Bahasa Melayu</a></li>
+            <li><a href="programmes.html#workshops-details">English Workshops</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul style="list-style: none;">
+            <li><i class="fas fa-map-marker-alt"></i> Block B-8-10 Megan Avenue II, KL</li>
+            <li><i class="fas fa-phone"></i> +60163365667</li>
+            <li><i class="fas fa-envelope"></i> infodahlia@edu.my</li>
+            <li><i class="fas fa-clock"></i> Mon-Fri: 9am-6pm</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Dahlia Language Centre. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/60163365667" target="_blank" style="position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999;">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu').addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.toggle('active');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const menu = document.getElementById('nav-menu');
+      const toggle = document.getElementById('mobile-menu');
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+        menu.classList.remove('active');
+      }
+    });
+    
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-menu').classList.remove('active');
+      });
+    });
+    
+    // Programme Filter Functionality
+    document.querySelectorAll('.filter-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        // Update active button
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        this.classList.add('active');
+        
+        // Filter programmes
+        const filter = this.getAttribute('data-filter');
+        const cards = document.querySelectorAll('.programme-card');
+        
+        cards.forEach(card => {
+          const categories = card.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // Smooth scroll to programme details
+    document.querySelectorAll('.programme-card .btn').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        
+        if (targetSection) {
+          window.scrollTo({
+            top: targetSection.offsetTop - 100,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

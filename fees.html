@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Fees & Packages | Dahlia Language Centre</title>
+  <meta name="description" content="View our course fees and packages: 1 Month, 3 Months, 6 Months (Popular), and 12 Months (Best Value). All fees in Malaysian Ringgit.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    /* الأنماط الأساسية - نفسها في جميع الصفحات */
+    :root {
+      --color-primary: #E67E22;
+      --color-secondary: #27AE60;
+      --color-accent: #3498DB;
+      --color-bg: #F8F9FA;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    
+    /* Navigation - نفسها في جميع الصفحات */
+    .navbar {
+      background: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo img { height: 50px; }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--color-text);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-menu a:hover { color: var(--color-primary); }
+    .nav-menu a.active { color: var(--color-primary); }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(52, 152, 219, 0.9), rgba(93, 173, 226, 0.9));
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      margin-top: 70px;
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      font-family: var(--font-heading);
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Pricing Plans */
+    .pricing-plans {
+      padding: 80px 0;
+    }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    .pricing-card {
+      background: white;
+      border-radius: 15px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+    .pricing-card.popular {
+      border: 3px solid var(--color-primary);
+      transform: scale(1.05);
+    }
+    .pricing-card.popular:hover {
+      transform: scale(1.05) translateY(-10px);
+    }
+    .pricing-card.best-value {
+      border: 3px solid var(--color-secondary);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      color: #000;
+      padding: 8px 25px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+    }
+    .value-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--color-secondary), #00D9A5);
+      color: #000;
+      padding: 8px 25px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 15px rgba(0, 217, 165, 0.4);
+    }
+    .plan-header {
+      margin-bottom: 30px;
+    }
+    .plan-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--color-text);
+    }
+    .plan-subtitle {
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .plan-price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 5px;
+    }
+    .plan-currency {
+      font-size: 1rem;
+      color: var(--color-text-light);
+      font-weight: 500;
+    }
+    .plan-duration {
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+      margin-bottom: 30px;
+    }
+    .plan-features {
+      list-style: none;
+      margin-bottom: 35px;
+    }
+    .plan-features li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      color: var(--color-text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .plan-features li:last-child {
+      border-bottom: none;
+    }
+    .feature-name {
+      text-align: left;
+    }
+    .feature-value {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+    .feature-included {
+      color: var(--color-secondary);
+      font-weight: 600;
+    }
+    .plan-total {
+      background: linear-gradient(135deg, var(--color-primary), #F39C12);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 25px;
+    }
+    .plan-total.best {
+      background: linear-gradient(135deg, var(--color-secondary), #2ECC71);
+    }
+    .total-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 5px;
+    }
+    .total-amount {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .total-note {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+    
+    /* Important Notes */
+    .important-notes {
+      background: white;
+      border-radius: 15px;
+      padding: 50px;
+      margin-bottom: 60px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .notes-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .notes-header h2 {
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+    .note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    .note-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(39, 174, 96, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .note-icon i {
+      color: var(--color-secondary);
+      font-size: 1.2rem;
+    }
+    .note-content h4 {
+      margin-bottom: 8px;
+      color: var(--color-text);
+    }
+    .note-content p {
+      color: var(--color-text-light);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    
+    /* Bank Details */
+    .bank-details {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 20px;
+      padding: 60px;
+      margin-bottom: 60px;
+    }
+    .bank-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .bank-header h2 {
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+    .bank-info {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+    .info-item {
+      padding: 20px;
+      background: var(--color-bg);
+      border-radius: 10px;
+    }
+    .info-label {
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+      margin-bottom: 8px;
+    }
+    .info-value {
+      font-weight: 600;
+      color: var(--color-text);
+      font-size: 1.1rem;
+    }
+    .info-value.highlight {
+      color: var(--color-primary);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .bank-note {
+      background: rgba(230, 126, 34, 0.1);
+      border-left: 4px solid var(--color-primary);
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+    .bank-note h4 {
+      color: var(--color-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: var(--color-primary);
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(230, 126, 34, 0.2);
+    }
+    .btn-full {
+      width: 100%;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+    }
+    .btn-secondary:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+    
+    /* Footer */
+    .footer {
+      background: #333;
+      color: white;
+      padding: 60px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-col p, .footer-col li {
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+    .footer-col a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover {
+      color: var(--color-primary);
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #444;
+      color: #888;
+    }
+    
+    /* Mobile Styles */
+    @media (max-width: 992px) {
+      .plans-grid { grid-template-columns: repeat(2, 1fr); }
+      .notes-grid, .info-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-card.popular { transform: none; }
+      .pricing-card.popular:hover { transform: translateY(-10px); }
+    }
+    
+    @media (max-width: 768px) {
+      .plans-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      
+      .page-header { padding: 100px 0 40px; }
+      .page-header h1 { font-size: 2.5rem; }
+      
+      .important-notes, .bank-details { padding: 30px 20px; }
+      .bank-info { padding: 25px; }
+      
+      /* Mobile Menu */
+      .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        z-index: 1001;
+      }
+      .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: var(--color-text);
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="https://dahlia.edu.my/wp-content/uploads/2017/11/dahlia-language-centre-small_logo.png" alt="Dahlia Language Centre">
+      </a>
+      
+      <div class="menu-toggle" id="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="fees.html" class="active">Fees</a></li>
+        <li><a href="admission.html">Admission</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Course Fees & Packages</h1>
+      <p>Flexible package options for your learning needs</p>
+    </div>
+  </header>
+
+  <!-- Pricing Plans -->
+  <section class="pricing-plans">
+    <div class="container">
+      <div class="plans-grid">
+        <!-- 1 Month Package -->
+        <div class="pricing-card">
+          <div class="plan-header">
+            <div class="plan-name">1 MONTH PACKAGE</div>
+            <div class="plan-subtitle">(WITHOUT VISA)</div>
+            <div class="plan-price">2,000 <span class="plan-currency">MYR</span></div>
+            <div class="plan-duration">1 month intensive course</div>
+          </div>
+          
+          <ul class="plan-features">
+            <li>
+              <span class="feature-name">Registration Fee</span>
+              <span class="feature-value">RM 50</span>
+            </li>
+            <li>
+              <span class="feature-name">Tuition Fee (4 hours/day)</span>
+              <span class="feature-value">RM 1,800</span>
+            </li>
+            <li>
+              <span class="feature-name">Books & Materials</span>
+              <span class="feature-value">RM 150</span>
+            </li>
+            <li>
+              <span class="feature-name">Visa Included</span>
+              <span class="feature-value" style="color: #e74c3c;">No</span>
+            </li>
+          </ul>
+          
+          <div class="plan-total">
+            <div class="total-label">TOTAL AMOUNT</div>
+            <div class="total-amount">RM 2,000</div>
+            <div class="total-note">No visa included</div>
+          </div>
+          
+          <a href="admission.html" class="btn btn-full">Choose This Plan</a>
+        </div>
+        
+        <!-- 3 Month Package -->
+        <div class="pricing-card">
+          <div class="plan-header">
+            <div class="plan-name">3 MONTH PACKAGE</div>
+            <div class="plan-subtitle">(WITHOUT VISA)</div>
+            <div class="plan-price">5,900 <span class="plan-currency">MYR</span></div>
+            <div class="plan-duration">3 months intensive course</div>
+          </div>
+          
+          <ul class="plan-features">
+            <li>
+              <span class="feature-name">Registration Fee</span>
+              <span class="feature-value">RM 50</span>
+            </li>
+            <li>
+              <span class="feature-name">Tuition Fee (4 hours/day)</span>
+              <span class="feature-value">RM 5,400</span>
+            </li>
+            <li>
+              <span class="feature-name">Books & Materials (3 months)</span>
+              <span class="feature-value">RM 450</span>
+            </li>
+            <li>
+              <span class="feature-name">Visa Included</span>
+              <span class="feature-value" style="color: #e74c3c;">No</span>
+            </li>
+          </ul>
+          
+          <div class="plan-total">
+            <div class="total-label">TOTAL AMOUNT</div>
+            <div class="total-amount">RM 5,900</div>
+            <div class="total-note">No visa included</div>
+          </div>
+          
+          <a href="admission.html" class="btn btn-full">Choose This Plan</a>
+        </div>
+        
+        <!-- 6 Month Package (Popular) -->
+        <div class="pricing-card popular">
+          <div class="popular-badge">⭐ POPULAR CHOICE</div>
+          <div class="plan-header">
+            <div class="plan-name">6 MONTH PACKAGE</div>
+            <div class="plan-subtitle">(WITH VISA)</div>
+            <div class="plan-price">13,100 <span class="plan-currency">MYR</span></div>
+            <div class="plan-duration">6 months with student visa</div>
+          </div>
+          
+          <ul class="plan-features">
+            <li>
+              <span class="feature-name">Registration Fee</span>
+              <span class="feature-value">RM 100</span>
+            </li>
+            <li>
+              <span class="feature-name">Tuition Fee (4 hours/day)</span>
+              <span class="feature-value">RM 10,800</span>
+            </li>
+            <li>
+              <span class="feature-name">Books & Materials</span>
+              <span class="feature-included">INCLUDED</span>
+            </li>
+            <li>
+              <span class="feature-name">6 Month Visa</span>
+              <span class="feature-value">RM 2,000</span>
+            </li>
+            <li>
+              <span class="feature-name">Airport Clearance</span>
+              <span class="feature-value">RM 200</span>
+            </li>
+          </ul>
+          
+          <div class="plan-total">
+            <div class="total-label">TOTAL AMOUNT</div>
+            <div class="total-amount">RM 13,100</div>
+            <div class="total-note">6-month student visa included</div>
+          </div>
+          
+          <a href="admission.html" class="btn btn-full">Choose This Plan</a>
+        </div>
+        
+        <!-- 12 Month Package (Best Value) -->
+        <div class="pricing-card best-value">
+          <div class="value-badge">🏆 BEST VALUE</div>
+          <div class="plan-header">
+            <div class="plan-name">12 MONTH PACKAGE</div>
+            <div class="plan-subtitle">(WITH VISA)</div>
+            <div class="plan-price">23,000 <span class="plan-currency">MYR</span></div>
+            <div class="plan-duration">12 months with extendable visa</div>
+          </div>
+          
+          <ul class="plan-features">
+            <li>
+              <span class="feature-name">Registration Fee</span>
+              <span class="feature-included" style="color: var(--color-secondary);">FREE</span>
+            </li>
+            <li>
+              <span class="feature-name">Tuition Fee (4 hours/day)</span>
+              <span class="feature-value">RM 18,000</span>
+            </li>
+            <li>
+              <span class="feature-name">Books & Materials (12 months)</span>
+              <span class="feature-value">RM 1,800</span>
+            </li>
+            <li>
+              <span class="feature-name">12 Month Visa</span>
+              <span class="feature-value">RM 3,000</span>
+            </li>
+            <li>
+              <span class="feature-name">Airport Clearance</span>
+              <span class="feature-value">RM 200</span>
+            </li>
+          </ul>
+          
+          <div class="plan-total best">
+            <div class="total-label">TOTAL AMOUNT</div>
+            <div class="total-amount">RM 23,000</div>
+            <div class="total-note">12-month visa (extendable +6 months)</div>
+          </div>
+          
+          <a href="admission.html" class="btn btn-full">Choose This Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Important Notes -->
+  <section class="section">
+    <div class="container">
+      <div class="important-notes">
+        <div class="notes-header">
+          <h2>Important Notes</h2>
+          <p style="color: var(--color-text-light);">Please read these important details before applying</p>
+        </div>
+        
+        <div class="notes-grid">
+          <div class="note-item">
+            <div class="note-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="note-content">
+              <h4>All-Inclusive Fees</h4>
+              <p>All course fees listed are all-inclusive with no hidden fees. What you see is what you pay.</p>
+            </div>
+          </div>
+          
+          <div class="note-item">
+            <div class="note-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="note-content">
+              <h4>Completion Certificate</h4>
+              <p>Professional certificate provided upon successful completion of each level.</p>
+            </div>
+          </div>
+          
+          <div class="note-item">
+            <div class="note-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="note-content">
+              <h4>Free Access to Facilities</h4>
+              <p>All students get free access to our educational facilities including library and study areas.</p>
+            </div>
+          </div>
+          
+          <div class="note-item">
+            <div class="note-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="note-content">
+              <h4>Free Airport Pickup</h4>
+              <p>Free airport pickup service provided for all visa students upon arrival in Malaysia.</p>
+            </div>
+          </div>
+          
+          <div class="note-item">
+            <div class="note-icon">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="note-content">
+              <h4>Visa Information</h4>
+              <p>The 12-month visa is initially granted for 6 months but is extendable for an additional 6 months.</p>
+            </div>
+          </div>
+          
+          <div class="note-item">
+            <div class="note-icon">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="note-content">
+              <h4>Currency</h4>
+              <p>All fees are in Malaysian Ringgit (MYR). Fees in other currencies are approximate for illustration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bank Details -->
+  <section class="section">
+    <div class="container">
+      <div class="bank-details">
+        <div class="bank-header">
+          <h2>Bank Details for Payment</h2>
+          <p style="color: var(--color-text-light);">Make your payment to our official bank account</p>
+        </div>
+        
+        <div class="bank-info">
+          <div style="text-align: center; margin-bottom: 40px;">
+            <div style="width: 80px; height: 80px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+              <i class="fas fa-university" style="color: white; font-size: 2.5rem;"></i>
+            </div>
+            <h3 style="color: var(--color-primary);">Dahlia Education Group Sdn Bhd</h3>
+            <p style="color: var(--color-text-light);">Official Payment Account</p>
+          </div>
+          
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Account Name</div>
+              <div class="info-value">Dahlia Education Group Sdn Bhd</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">Bank Name</div>
+              <div class="info-value">Malayan Banking Berhad (Maybank)</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">Account Number</div>
+              <div class="info-value highlight">514495683010</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">SWIFT CODE</div>
+              <div class="info-value highlight">MBBEMYKL</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">Branch Code</div>
+              <div class="info-value">14495 / 64490</div>
+            </div>
+            
+            <div class="info-item">
+              <div class="info-label">Bank Tel No</div>
+              <div class="info-value">1300886688</div>
+            </div>
+          </div>
+          
+          <div style="background: white; padding: 25px; border-radius: 10px; margin-bottom: 25px;">
+            <div class="info-label">Bank Location</div>
+            <div class="info-value">Lot C21-C, Concourse Expansion, Suria KLCC, 50088 Kuala Lumpur</div>
+          </div>
+          
+          <div class="bank-note">
+            <h4><i class="fas fa-info-circle"></i> Important Note</h4>
+            <p style="color: var(--color-text-light); margin: 0;">
+              Please send us your payment receipt after making the transfer to 
+              <a href="mailto:infodahlia@edu.my" style="color: var(--color-primary); font-weight: 600;">infodahlia@edu.my</a> 
+              or via WhatsApp at 
+              <a href="https://wa.me/60163365667" style="color: var(--color-primary); font-weight: 600;">+016-3365667</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div style="background: linear-gradient(135deg, var(--color-primary), #F39C12); color: white; padding: 60px; border-radius: 20px; text-align: center;">
+        <h2 style="margin-bottom: 20px; color: white;">Ready to Start Your Language Journey?</h2>
+        <p style="opacity: 0.9; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Join thousands of successful students who have transformed their lives through language learning at Dahlia.
+        </p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+          <a href="admission.html" class="btn" style="background: white; color: var(--color-primary);">Apply Now</a>
+          <a href="contact.html" class="btn btn-secondary" style="border-color: white; color: white;">Contact Admissions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="https://dahlia.edu.my/wp-content/uploads/2017/11/dahlia-language-centre-small_logo.png" alt="Logo" style="height: 40px; margin-bottom: 20px;">
+          <p>Let language take you further. Your trusted partner in language education since 2011.</p>
+          <div style="margin-top: 20px;">
+            <a href="https://www.facebook.com/share/17xb5UMx2h/" target="_blank" style="color: #ccc; margin-right: 15px;"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/gaafarmahammd?igsh=eWhqamJ6cnp1NWlz" target="_blank" style="color: #ccc;"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul style="list-style: none;">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="programmes.html">Programmes</a></li>
+            <li><a href="fees.html">Fees</a></li>
+            <li><a href="admission.html">Admission</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Programmes</h4>
+          <ul style="list-style: none;">
+            <li><a href="programmes.html">International English</a></li>
+            <li><a href="programmes.html">IELTS Preparation</a></li>
+            <li><a href="programmes.html">Academic English</a></li>
+            <li><a href="programmes.html">Business English</a></li>
+            <li><a href="programmes.html">English Workshops</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul style="list-style: none;">
+            <li><i class="fas fa-map-marker-alt"></i> Block B-8-10 Megan Avenue II, KL</li>
+            <li><i class="fas fa-phone"></i> +016-3365667</li>
+            <li><i class="fas fa-envelope"></i> infodahlia@edu.my</li>
+            <li><i class="fas fa-clock"></i> Mon-Fri: 9am-6pm</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Dahlia Language Centre. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/60163365667" target="_blank" style="position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999;">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu').addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.toggle('active');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const menu = document.getElementById('nav-menu');
+      const toggle = document.getElementById('mobile-menu');
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+        menu.classList.remove('active');
+      }
+    });
+    
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-menu').classList.remove('active');
+      });
+    });
+    
+    // Plan selection highlight
+    document.querySelectorAll('.pricing-card .btn').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Show confirmation message
+        const planName = this.closest('.pricing-card').querySelector('.plan-name').textContent;
+        const totalAmount = this.closest('.pricing-card').querySelector('.total-amount').textContent;
+        
+        alert(`You have selected the ${planName}\nTotal: ${totalAmount}\n\nYou will be redirected to the admission page to complete your application.`);
+        
+        // Redirect to admission page
+        setTimeout(() => {
+          window.location.href = 'admission.html';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

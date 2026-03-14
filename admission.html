@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission & Registration | Dahlia Language Centre</title>
+  <meta name="description" content="Apply to Dahlia Language Centre. View upcoming intakes, admission requirements, and start your language learning journey today.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    /* الأنماط الأساسية - نفسها في جميع الصفحات */
+    :root {
+      --color-primary: #E67E22;
+      --color-secondary: #27AE60;
+      --color-accent: #3498DB;
+      --color-bg: #F8F9FA;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    
+    /* Navigation - نفسها في جميع الصفحات */
+    .navbar {
+      background: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo img { height: 50px; }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--color-text);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-menu a:hover { color: var(--color-primary); }
+    .nav-menu a.active { color: var(--color-primary); }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, rgba(230, 126, 34, 0.9), rgba(243, 156, 18, 0.9));
+      color: white;
+      padding: 120px 0 60px;
+      text-align: center;
+      margin-top: 70px;
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      font-family: var(--font-heading);
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Admission Process */
+    .admission-process {
+      padding: 80px 0;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    .step-card {
+      background: white;
+      padding: 40px 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      position: relative;
+      transition: all 0.3s;
+    }
+    .step-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .step-number {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      background: var(--color-primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .step-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(230, 126, 34, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+    }
+    .step-icon i {
+      font-size: 30px;
+      color: var(--color-primary);
+    }
+    .step-card h3 {
+      margin-bottom: 15px;
+      color: var(--color-text);
+    }
+    .step-card p {
+      color: var(--color-text-light);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    
+    /* Application Form Section */
+    .application-section {
+      background: white;
+      border-radius: 20px;
+      padding: 0;
+      margin-bottom: 60px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .section-header {
+      background: linear-gradient(135deg, var(--color-primary), #F39C12);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .section-header p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+    
+    .form-container {
+      padding: 50px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+    
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+    .form-label.required::after {
+      content: " *";
+      color: #e74c3c;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: all 0.3s;
+      background: white;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+    }
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    /* Sidebar */
+    .application-sidebar {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 35px;
+      height: fit-content;
+    }
+    .sidebar-section {
+      margin-bottom: 35px;
+    }
+    .sidebar-section:last-child {
+      margin-bottom: 0;
+    }
+    .sidebar-section h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: var(--color-text);
+    }
+    .sidebar-section h3 i {
+      color: var(--color-primary);
+    }
+    .intake-list {
+      list-style: none;
+    }
+    .intake-item {
+      padding: 15px 0;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .intake-item:last-child {
+      border-bottom: none;
+    }
+    .intake-date {
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    .intake-status {
+      background: var(--color-accent);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .intake-status.closed {
+      background: #e74c3c;
+    }
+    
+    .contact-info {
+      background: linear-gradient(135deg, var(--color-primary), #F39C12);
+      color: white;
+      padding: 30px;
+      border-radius: 10px;
+    }
+    .contact-info h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    .contact-item i {
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .contact-item a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+    .contact-item a:hover {
+      opacity: 0.9;
+    }
+    
+    /* Required Documents */
+    .documents-section {
+      background: white;
+      border-radius: 20px;
+      padding: 60px;
+      margin-bottom: 60px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .documents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-top: 40px;
+    }
+    .documents-card {
+      background: #f8f9fa;
+      padding: 35px;
+      border-radius: 15px;
+      border-left: 5px solid var(--color-primary);
+    }
+    .documents-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      color: var(--color-text);
+    }
+    .documents-card h4 i {
+      color: var(--color-primary);
+    }
+    .documents-list {
+      list-style: none;
+    }
+    .documents-list li {
+      padding: 12px 0;
+      color: var(--color-text-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+    .documents-list li:last-child {
+      border-bottom: none;
+    }
+    .documents-list li i {
+      color: var(--color-secondary);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    
+    /* Visa Information */
+    .visa-info {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 20px;
+      padding: 60px;
+      margin-bottom: 60px;
+    }
+    .visa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .visa-card {
+      background: white;
+      padding: 35px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .visa-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(230, 126, 34, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+    }
+    .visa-icon i {
+      font-size: 30px;
+      color: var(--color-primary);
+    }
+    .visa-card h3 {
+      margin-bottom: 15px;
+      color: var(--color-text);
+    }
+    .visa-card p {
+      color: var(--color-text-light);
+      line-height: 1.6;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 14px 35px;
+      background: var(--color-primary);
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(230, 126, 34, 0.2);
+    }
+    .btn-large {
+      padding: 16px 45px;
+      font-size: 1.1rem;
+    }
+    .btn-full {
+      width: 100%;
+      padding: 16px;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+    }
+    .btn-secondary:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+    
+    /* Footer */
+    .footer {
+      background: #333;
+      color: white;
+      padding: 60px 0 20px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    .footer-col p, .footer-col li {
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+    .footer-col a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover {
+      color: var(--color-primary);
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #444;
+      color: #888;
+    }
+    
+    /* Mobile Styles */
+    @media (max-width: 992px) {
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .documents-grid, .visa-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 768px) {
+      .process-steps { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      
+      .page-header { padding: 100px 0 40px; }
+      .page-header h1 { font-size: 2.5rem; }
+      
+      .form-container { padding: 30px 20px; }
+      .documents-section, .visa-info { padding: 40px 20px; }
+      
+      /* Mobile Menu */
+      .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        z-index: 1001;
+      }
+      .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: var(--color-text);
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="https://dahlia.edu.my/wp-content/uploads/2017/11/dahlia-language-centre-small_logo.png" alt="Dahlia Language Centre">
+      </a>
+      
+      <div class="menu-toggle" id="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="programmes.html">Programmes</a></li>
+        <li><a href="fees.html">Fees</a></li>
+        <li><a href="admission.html" class="active">Admission</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Admission & Registration</h1>
+      <p>Start your language journey with us</p>
+    </div>
+  </header>
+
+  <!-- Admission Process -->
+  <section class="admission-process">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <h2 style="color: var(--color-primary); margin-bottom: 15px;">Simple 4-Step Admission Process</h2>
+        <p style="color: var(--color-text-light); max-width: 600px; margin: 0 auto;">Follow these easy steps to join our language programmes</p>
+      </div>
+      
+      <div class="process-steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <h3>Submit Application</h3>
+          <p>Fill out the online application form with your personal details and programme preferences.</p>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+          <h3>Upload Documents</h3>
+          <p>Submit required documents including passport copy, photos, and educational certificates.</p>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>Receive Offer Letter</h3>
+          <p>Get your official offer letter within 3-5 working days after document verification.</p>
+        </div>
+        
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3>Start Your Classes</h3>
+          <p>Begin your language learning journey at our centre in Kuala Lumpur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Form -->
+  <section class="section">
+    <div class="container">
+      <div class="application-section">
+        <div class="section-header">
+          <h2>Application Form</h2>
+          <p>Complete this form to apply for your chosen programme</p>
+        </div>
+        
+        <div class="form-container">
+          <div class="form-grid">
+            <!-- Main Form -->
+            <div>
+              <form id="admissionForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label required">First Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your first name" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label required">Last Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your last name" required>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label required">Email Address</label>
+                  <input type="email" class="form-input" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label required">Phone Number</label>
+                  <input type="tel" class="form-input" placeholder="+60 12-345 6789" required>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label required">Country of Residence</label>
+                  <select class="form-select" required>
+                    <option value="">Select your country</option>
+                    <option value="malaysia">Malaysia</option>
+                    <option value="indonesia">Indonesia</option>
+                    <option value="china">China</option>
+                    <option value="vietnam">Vietnam</option>
+                    <option value="thailand">Thailand</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label required">Programme of Interest</label>
+                  <select class="form-select" required>
+                    <option value="">Select a programme</option>
+                    <option value="international">Dahlia International English</option>
+                    <option value="ielts">IELTS Preparation</option>
+                    <option value="academic">English for Academic Purposes</option>
+                    <option value="business">Business English</option>
+                    <option value="workshops">English Workshops</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label required">Preferred Package</label>
+                  <select class="form-select" required>
+                    <option value="">Select a package</option>
+                    <option value="1month">1 Month Package (RM 2,000)</option>
+                    <option value="3month">3 Months Package (RM 5,900)</option>
+                    <option value="6month">6 Months Package (RM 13,100)</option>
+                    <option value="12month">12 Months Package (RM 23,000)</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Additional Information</label>
+                  <textarea class="form-textarea" placeholder="Any special requirements or questions? (Optional)"></textarea>
+                </div>
+                
+                <div class="form-group" style="margin-top: 30px;">
+                  <button type="submit" class="btn btn-full btn-large">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                  </button>
+                </div>
+              </form>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="application-sidebar">
+              <div class="sidebar-section">
+                <h3><i class="fas fa-calendar-alt"></i> Upcoming Intakes</h3>
+                <ul class="intake-list">
+                  <li class="intake-item">
+                    <span class="intake-date">January 2026</span>
+                    <span class="intake-status">Open</span>
+                  </li>
+                  <li class="intake-item">
+                    <span class="intake-date">March 2026</span>
+                    <span class="intake-status">Open</span>
+                  </li>
+                  <li class="intake-item">
+                    <span class="intake-date">May 2026</span>
+                    <span class="intake-status">Opening Soon</span>
+                  </li>
+                  <li class="intake-item">
+                    <span class="intake-date">July 2026</span>
+                    <span class="intake-status">Opening Soon</span>
+                  </li>
+                </ul>
+              </div>
+              
+              <div class="sidebar-section">
+                <div class="contact-info">
+                  <h4><i class="fas fa-headset"></i> Need Help?</h4>
+                  <p style="opacity: 0.9; margin-bottom: 20px;">Our admission team is ready to assist you</p>
+                  <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                      <a href="tel:+60163365667">+016-3365667</a><br>
+                      <a href="tel:+60163365667">+016-3365667</a>
+                    </div>
+                  </div>
+                  <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div><a href="mailto:infodahlia@edu.my">infodahlia@edu.my</a></div>
+                  </div>
+                  <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div><a href="https://wa.me/60163365667">WhatsApp: +016-3365667</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Required Documents -->
+  <section class="section">
+    <div class="container">
+      <div class="documents-section">
+        <div style="text-align: center; margin-bottom: 40px;">
+          <h2 style="color: var(--color-primary);">Required Documents</h2>
+          <p style="color: var(--color-text-light);">Please prepare these documents for your application</p>
+        </div>
+        
+        <div class="documents-grid">
+          <div class="documents-card">
+            <h4><i class="fas fa-passport"></i> For All Applicants</h4>
+            <ul class="documents-list">
+              <li><i class="fas fa-check"></i> Completed application form</li>
+              <li><i class="fas fa-check"></i> 1 photocopy of entire passport (all pages)</li>
+              <li><i class="fas fa-check"></i> 4 passport-sized photos (white background)</li>
+              <li><i class="fas fa-check"></i> Passport valid for at least 2 years</li>
+            </ul>
+          </div>
+          
+          <div class="documents-card">
+            <h4><i class="fas fa-graduation-cap"></i> For Visa Applicants</h4>
+            <ul class="documents-list">
+              <li><i class="fas fa-check"></i> Certified copy of high school certificate</li>
+              <li><i class="fas fa-check"></i> Academic transcripts (original + English translation)</li>
+              <li><i class="fas fa-check"></i> Post-arrival medical screening form</li>
+              <li><i class="fas fa-check"></i> Proof of financial capability</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+          <p style="color: var(--color-text); margin: 0;">
+            <strong>Note:</strong> All documents must be clear and legible. Non-English documents must be accompanied by certified English translations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visa Information -->
+  <section class="section">
+    <div class="container">
+      <div class="visa-info">
+        <div style="text-align: center; margin-bottom: 40px;">
+          <h2 style="color: var(--color-primary);">Student Visa Information</h2>
+          <p style="color: var(--color-text-light);">Important details about your student visa</p>
+        </div>
+        
+        <div class="visa-grid">
+          <div class="visa-card">
+            <div class="visa-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3>Visa Duration</h3>
+            <p>Initial visa granted for 6 months, extendable for additional 6 months. Total up to 12 months.</p>
+          </div>
+          
+          <div class="visa-card">
+            <div class="visa-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Visa Processing</h3>
+            <p>Visa application fees included in administration fees. Processing time: 4-6 weeks.</p>
+          </div>
+          
+          <div class="visa-card">
+            <div class="visa-icon">
+              <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h3>Attendance Policy</h3>
+            <p>Students must maintain 80% attendance. Visa cancellation for attendance below 80%.</p>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 50px;">
+          <a href="contact.html" class="btn btn-large">
+            <i class="fas fa-question-circle"></i> Have Questions? Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div style="background: linear-gradient(135deg, var(--color-secondary), #2ECC71); color: white; padding: 60px; border-radius: 20px; text-align: center;">
+        <h2 style="margin-bottom: 20px; color: white;">Start Your Language Journey Today</h2>
+        <p style="opacity: 0.9; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Don't wait any longer to achieve your language goals. Join our vibrant international community.
+        </p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+          <a href="#admissionForm" class="btn" style="background: white; color: var(--color-secondary);" onclick="document.getElementById('admissionForm').scrollIntoView({behavior: 'smooth'})">Apply Now</a>
+          <a href="programmes.html" class="btn btn-secondary" style="border-color: white; color: white;">View Programmes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="https://dahlia.edu.my/wp-content/uploads/2017/11/dahlia-language-centre-small_logo.png" alt="Logo" style="height: 40px; margin-bottom: 20px;">
+          <p>Let language take you further. Your trusted partner in language education since 2011.</p>
+          <div style="margin-top: 20px;">
+            <a href="https://www.facebook.com/share/17xb5UMx2h/" target="_blank" style="color: #ccc; margin-right: 15px;"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/gaafarmahammd?igsh=eWhqamJ6cnp1NWlz" target="_blank" style="color: #ccc;"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul style="list-style: none;">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="programmes.html">Programmes</a></li>
+            <li><a href="fees.html">Fees</a></li>
+            <li><a href="admission.html">Admission</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Programmes</h4>
+          <ul style="list-style: none;">
+            <li><a href="programmes.html">International English</a></li>
+            <li><a href="programmes.html">IELTS Preparation</a></li>
+            <li><a href="programmes.html">Academic English</a></li>
+            <li><a href="programmes.html">Business English</a></li>
+            <li><a href="programmes.html">English Workshops</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul style="list-style: none;">
+            <li><i class="fas fa-map-marker-alt"></i> Block B-8-10 Megan Avenue II, KL</li>
+            <li><i class="fas fa-phone"></i> +016-3365667</li>
+            <li><i class="fas fa-envelope"></i> infodahlia@edu.my</li>
+            <li><i class="fas fa-clock"></i> Mon-Fri: 9am-6pm</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Dahlia Language Centre. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/60163365667" target="_blank" style="position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999;">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu').addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.toggle('active');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const menu = document.getElementById('nav-menu');
+      const toggle = document.getElementById('mobile-menu');
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+        menu.classList.remove('active');
+      }
+    });
+    
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('nav-menu').classList.remove('active');
+      });
+    });
+    
+    // Form Submission
+    document.getElementById('admissionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Simple validation
+      const requiredFields = this.querySelectorAll('[required]');
+      let isValid = true;
+      
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#e74c3c';
+          isValid = false;
+        } else {
+          field.style.borderColor = '#e0e0e0';
+        }
+      });
+      
+      if (!isValid) {
+        alert('Please fill in all required fields marked with *');
+        return;
+      }
+      
+      // Show success message
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      submitBtn.disabled = true;
+      
+      // Simulate API call
+      setTimeout(() => {
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> Application Submitted!';
+        submitBtn.style.background = 'var(--color-secondary)';
+        
+        // Show success modal
+        const successModal = document.createElement('div');
+        successModal.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0,0,0,0.8);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 9999;
+        `;
+        
+        successModal.innerHTML = `
+          <div style="background: white; padding: 50px; border-radius: 15px; max-width: 500px; text-align: center;">
+            <div style="width: 80px; height: 80px; background: var(--color-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+              <i class="fas fa-check" style="color: white; font-size: 35px;"></i>
+            </div>
+            <h2 style="color: var(--color-primary); margin-bottom: 15px;">Application Successful!</h2>
+            <p style="color: var(--color-text-light); margin-bottom: 30px;">
+              Thank you for your application. Our admission team will contact you within 24-48 hours with further instructions.
+            </p>
+            <button onclick="this.closest('div').style.display='none'" style="background: var(--color-primary); color: white; border: none; padding: 12px 35px; border-radius: 10px; cursor: pointer; font-weight: 600;">
+              Close
+            </button>
+          </div>
+        `;
+        
+        document.body.appendChild(successModal);
+        
+        // Reset form after 3 seconds
+        setTimeout(() => {
+          this.reset();
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+          submitBtn.style.background = '';
+        }, 3000);
+        
+      }, 2000);
+    });
+    
+    // Real-time form validation
+    document.querySelectorAll('#admissionForm input, #admissionForm select').forEach(field => {
+      field.addEventListener('input', function() {
+        if (this.value.trim()) {
+          this.style.borderColor = '#27AE60';
+        } else {
+          this.style.borderColor = '#e0e0e0';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
