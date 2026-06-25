@@ -685,25 +685,30 @@
   <!-- JavaScript -->
   <script>
     // Mobile Menu Toggle
-    document.getElementById('mobile-menu').addEventListener('click', function() {
-      document.getElementById('nav-menu').classList.toggle('active');
-    });
-    
-    // Close menu when clicking outside
-    document.addEventListener('click', function(event) {
-      const menu = document.getElementById('nav-menu');
-      const toggle = document.getElementById('mobile-menu');
-      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
-        menu.classList.remove('active');
+    (function() {
+      var mobileMenu = document.getElementById('mobile-menu');
+      var navMenu = document.getElementById('nav-menu');
+
+      if (mobileMenu && navMenu) {
+        mobileMenu.addEventListener('click', function() {
+          navMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(event) {
+          if (!navMenu.contains(event.target) && !mobileMenu.contains(event.target)) {
+            navMenu.classList.remove('active');
+          }
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            navMenu.classList.remove('active');
+          });
+        });
+      } else {
+        console.warn('Mobile menu elements not found: mobile-menu or nav-menu is missing.');
       }
-    });
-    
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('nav-menu').classList.remove('active');
-      });
-    });
+    })();
   </script>
 </body>
 </html>
