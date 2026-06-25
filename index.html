@@ -14,52 +14,11 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
-  <!-- Styles -->
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Page-Specific Styles -->
   <style>
-    /* أنماط CSS الأساسية - ضعها في ملف style.css لاحقاً */
-    :root {
-      --color-primary: #E67E22;
-      --color-secondary: #27AE60;
-      --color-bg: #F8F9FA;
-      --color-text: #333333;
-      --font-heading: 'Poppins', sans-serif;
-      --font-body: 'Inter', sans-serif;
-    }
-    
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font-body); background: var(--color-bg); }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-    
-    /* Navigation */
-    .navbar {
-      background: white;
-      padding: 15px 0;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      z-index: 1000;
-    }
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo img { height: 50px; }
-    .nav-menu {
-      display: flex;
-      list-style: none;
-      gap: 30px;
-    }
-    .nav-menu a {
-      text-decoration: none;
-      color: var(--color-text);
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-    .nav-menu a:hover { color: var(--color-primary); }
-    .nav-menu a.active { color: var(--color-primary); }
-    
     /* Hero Section */
     .hero {
       background: linear-gradient(135deg, #E67E22, #F39C12);
@@ -82,24 +41,9 @@
       margin-left: auto;
       margin-right: auto;
     }
-    
-    /* Buttons */
-    .btn {
-      display: inline-block;
-      padding: 12px 30px;
+    .hero .btn {
       background: white;
       color: var(--color-primary);
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.3s;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-outline {
-      background: transparent;
-      border: 2px solid white;
-      color: white;
-      margin-left: 10px;
     }
     
     /* Stats */
@@ -122,59 +66,9 @@
       color: var(--color-primary);
       margin-bottom: 10px;
     }
-    
-    /* Footer */
-    .footer {
-      background: #333;
-      color: white;
-      padding: 50px 0 20px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 30px;
-    }
-    
-    /* Mobile Menu */
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
-      z-index: 1001;
-    }
-    .menu-toggle span {
-      width: 25px;
-      height: 3px;
-      background: var(--color-text);
-      margin: 3px 0;
-      transition: 0.3s;
-    }
-    
+
     @media (max-width: 768px) {
-      .menu-toggle { display: flex; }
-      .nav-menu {
-        position: fixed;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: white;
-        flex-direction: column;
-        padding: 20px;
-        gap: 15px;
-        transform: translateY(-100%);
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      }
-      .nav-menu.active {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
-      }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 2.5rem; }
     }
   </style>
@@ -263,65 +157,57 @@
         <div class="footer-col">
           <img src="https://dahlia.edu.my/wp-content/uploads/2017/11/dahlia-language-centre-small_logo.png" alt="Logo" style="height: 40px; margin-bottom: 20px;">
           <p>Let language take you further. Your trusted partner in language education since 2011.</p>
+          <div class="footer-social" style="margin-top: 20px;">
+            <a href="https://www.facebook.com/share/17xb5UMx2h/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/gaafarmahammd?igsh=eWhqamJ6cnp1NWlz" target="_blank"><i class="fab fa-instagram"></i></a>
+          </div>
         </div>
+        
         <div class="footer-col">
           <h4>Quick Links</h4>
-          <ul style="list-style: none; margin-top: 15px;">
-            <li><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></li>
-            <li><a href="about.html" style="color: #ccc; text-decoration: none;">About Us</a></li>
-            <li><a href="programmes.html" style="color: #ccc; text-decoration: none;">Programmes</a></li>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="programmes.html">Programmes</a></li>
+            <li><a href="fees.html">Fees</a></li>
+            <li><a href="admission.html">Admission</a></li>
           </ul>
         </div>
+        
         <div class="footer-col">
           <h4>Programmes</h4>
-          <ul style="list-style: none; margin-top: 15px;">
-            <li><a href="programmes.html#international" style="color: #ccc; text-decoration: none;">International English</a></li>
-            <li><a href="programmes.html#ielts" style="color: #ccc; text-decoration: none;">IELTS Preparation</a></li>
-            <li><a href="programmes.html#business" style="color: #ccc; text-decoration: none;">Business English</a></li>
+          <ul>
+            <li><a href="programmes.html">International English</a></li>
+            <li><a href="programmes.html">IELTS Preparation</a></li>
+            <li><a href="programmes.html">Academic English</a></li>
+            <li><a href="programmes.html">Business English</a></li>
+            <li><a href="programmes.html">English Workshops</a></li>
           </ul>
         </div>
+        
         <div class="footer-col">
-          <h4>Contact</h4>
-          <ul style="list-style: none; margin-top: 15px;">
-            <li style="color: #ccc;"><i class="fas fa-phone"></i> +016-3365667</li>
-            <li style="color: #ccc;"><i class="fas fa-envelope"></i> infodahlia@edu.my</li>
-            <li style="color: #ccc;"><i class="fas fa-map-marker-alt"></i> Kuala Lumpur, Malaysia</li>
+          <h4>Contact Info</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> Block B-8-10 Megan Avenue II, KL</li>
+            <li><i class="fas fa-phone"></i> +016-3365667</li>
+            <li><i class="fas fa-envelope"></i> infodahlia@edu.my</li>
+            <li><i class="fas fa-clock"></i> Mon-Fri: 9am-6pm</li>
           </ul>
         </div>
       </div>
-      <div style="text-align: center; padding-top: 30px; border-top: 1px solid #444;">
-        <p style="color: #888;">&copy; 2024 Dahlia Language Centre. All rights reserved.</p>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Dahlia Language Centre. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
   <!-- WhatsApp Float -->
-  <a href="https://wa.me/60163365667" target="_blank" style="position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+  <a href="https://wa.me/60163365667" target="_blank" class="whatsapp-float">
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- JavaScript -->
-  <script>
-    // Mobile Menu Toggle
-    document.getElementById('mobile-menu').addEventListener('click', function() {
-      document.getElementById('nav-menu').classList.toggle('active');
-    });
-    
-    // Close menu when clicking outside
-    document.addEventListener('click', function(event) {
-      const menu = document.getElementById('nav-menu');
-      const toggle = document.getElementById('mobile-menu');
-      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
-        menu.classList.remove('active');
-      }
-    });
-    
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('nav-menu').classList.remove('active');
-      });
-    });
-  </script>
+  <!-- Shared Scripts -->
+  <script src="script.js"></script>
 </body>
 </html>

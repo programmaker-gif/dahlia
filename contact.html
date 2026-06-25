@@ -14,71 +14,13 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
+  <!-- Shared Styles -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Page-Specific Styles -->
   <style>
-    /* الأنماط الأساسية - نفسها في جميع الصفحات */
-    :root {
-      --color-primary: #E67E22;
-      --color-secondary: #27AE60;
-      --color-accent: #3498DB;
-      --color-bg: #F8F9FA;
-      --color-text: #333333;
-      --color-text-light: #666666;
-      --font-heading: 'Poppins', sans-serif;
-      --font-body: 'Inter', sans-serif;
-    }
-    
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-    
-    /* Navigation - نفسها في جميع الصفحات */
-    .navbar {
-      background: white;
-      padding: 15px 0;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      z-index: 1000;
-    }
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo img { height: 50px; }
-    .nav-menu {
-      display: flex;
-      list-style: none;
-      gap: 30px;
-    }
-    .nav-menu a {
-      text-decoration: none;
-      color: var(--color-text);
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-    .nav-menu a:hover { color: var(--color-primary); }
-    .nav-menu a.active { color: var(--color-primary); }
-    
-    /* Page Header */
     .page-header {
       background: linear-gradient(135deg, rgba(39, 174, 96, 0.9), rgba(46, 204, 113, 0.9));
-      color: white;
-      padding: 120px 0 60px;
-      text-align: center;
-      margin-top: 70px;
-    }
-    .page-header h1 {
-      font-size: 3rem;
-      margin-bottom: 15px;
-      font-family: var(--font-heading);
-    }
-    .page-header p {
-      font-size: 1.2rem;
-      opacity: 0.9;
-      max-width: 600px;
-      margin: 0 auto;
     }
     
     /* Contact Content */
@@ -108,42 +50,22 @@
     .form-header p {
       color: var(--color-text-light);
     }
-    
-    .form-group {
-      margin-bottom: 25px;
-    }
-    .form-label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 500;
-      color: var(--color-text);
-    }
-    .form-label.required::after {
-      content: " *";
-      color: #e74c3c;
-    }
-    .form-input, .form-select, .form-textarea {
-      width: 100%;
-      padding: 14px 18px;
-      border: 2px solid #e0e0e0;
-      border-radius: 10px;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      transition: all 0.3s;
-    }
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      outline: none;
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
-    }
+
     .form-textarea {
       min-height: 150px;
-      resize: vertical;
     }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+
+    .btn {
+      border-radius: 10px;
+      padding: 14px 35px;
+      font-size: 1rem;
+    }
+    .btn-white {
+      background: white;
+      color: var(--color-primary);
+    }
+    .btn-white:hover {
+      background: #f8f9fa;
     }
     
     /* Contact Info */
@@ -353,6 +275,7 @@
       align-items: flex-start;
       gap: 15px;
       margin-bottom: 15px;
+      cursor: pointer;
     }
     .faq-question i {
       color: var(--color-primary);
@@ -402,136 +325,15 @@
       font-size: 2rem;
     }
     
-    /* Buttons */
-    .btn {
-      display: inline-block;
-      padding: 14px 35px;
-      background: var(--color-primary);
-      color: white;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: all 0.3s;
-      font-size: 1rem;
-    }
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(230, 126, 34, 0.2);
-    }
-    .btn-large {
-      padding: 16px 45px;
-      font-size: 1.1rem;
-    }
-    .btn-full {
-      width: 100%;
-      padding: 16px;
-    }
-    .btn-secondary {
-      background: transparent;
-      border: 2px solid var(--color-primary);
-      color: var(--color-primary);
-    }
-    .btn-secondary:hover {
-      background: var(--color-primary);
-      color: white;
-    }
-    .btn-white {
-      background: white;
-      color: var(--color-primary);
-    }
-    .btn-white:hover {
-      background: #f8f9fa;
-    }
-    
-    /* Footer */
-    .footer {
-      background: #333;
-      color: white;
-      padding: 60px 0 20px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 40px;
-    }
-    .footer-col h4 {
-      margin-bottom: 20px;
-      font-size: 1.2rem;
-    }
-    .footer-col p, .footer-col li {
-      color: #ccc;
-      margin-bottom: 10px;
-    }
-    .footer-col a {
-      color: #ccc;
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    .footer-col a:hover {
-      color: var(--color-primary);
-    }
-    .footer-bottom {
-      text-align: center;
-      padding-top: 30px;
-      border-top: 1px solid #444;
-      color: #888;
-    }
-    
-    /* Mobile Styles */
     @media (max-width: 992px) {
       .contact-grid { grid-template-columns: 1fr; }
       .contact-methods { grid-template-columns: 1fr; }
       .location-grid, .faq-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
     
     @media (max-width: 768px) {
-      .form-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      
-      .page-header { padding: 100px 0 40px; }
-      .page-header h1 { font-size: 2.5rem; }
-      
       .contact-form, .location-section, .faq-section { padding: 30px 20px; }
       .emergency-contact { padding: 40px 20px; }
-      
-      /* Mobile Menu */
-      .menu-toggle {
-        display: flex;
-        flex-direction: column;
-        cursor: pointer;
-        z-index: 1001;
-      }
-      .menu-toggle span {
-        width: 25px;
-        height: 3px;
-        background: var(--color-text);
-        margin: 3px 0;
-        transition: 0.3s;
-      }
-      .nav-menu {
-        position: fixed;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: white;
-        flex-direction: column;
-        padding: 20px;
-        gap: 15px;
-        transform: translateY(-100%);
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      }
-      .nav-menu.active {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
-      }
     }
   </style>
 </head>
@@ -856,15 +658,15 @@
         <div class="footer-col">
           <img src="https://dahlia.edu.my/wp-content/uploads/2017/11/dahlia-language-centre-small_logo.png" alt="Logo" style="height: 40px; margin-bottom: 20px;">
           <p>Let language take you further. Your trusted partner in language education since 2011.</p>
-          <div style="margin-top: 20px;">
-            <a href="https://www.facebook.com/share/17xb5UMx2h/" target="_blank" style="color: #ccc; margin-right: 15px;"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/gaafarmahammd?igsh=eWhqamJ6cnp1NWlz" target="_blank" style="color: #ccc;"><i class="fab fa-instagram"></i></a>
+          <div class="footer-social" style="margin-top: 20px;">
+            <a href="https://www.facebook.com/share/17xb5UMx2h/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/gaafarmahammd?igsh=eWhqamJ6cnp1NWlz" target="_blank"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
         
         <div class="footer-col">
           <h4>Quick Links</h4>
-          <ul style="list-style: none;">
+          <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About Us</a></li>
             <li><a href="programmes.html">Programmes</a></li>
@@ -875,7 +677,7 @@
         
         <div class="footer-col">
           <h4>Programmes</h4>
-          <ul style="list-style: none;">
+          <ul>
             <li><a href="programmes.html">International English</a></li>
             <li><a href="programmes.html">IELTS Preparation</a></li>
             <li><a href="programmes.html">Academic English</a></li>
@@ -886,7 +688,7 @@
         
         <div class="footer-col">
           <h4>Contact Info</h4>
-          <ul style="list-style: none;">
+          <ul>
             <li><i class="fas fa-map-marker-alt"></i> Block B-8-10 Megan Avenue II, KL</li>
             <li><i class="fas fa-phone"></i> +016-3365667</li>
             <li><i class="fas fa-envelope"></i> infodahlia@edu.my</li>
@@ -902,130 +704,30 @@
   </footer>
 
   <!-- WhatsApp Float -->
-  <a href="https://wa.me/60163365667" target="_blank" style="position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999;">
+  <a href="https://wa.me/60163365667" target="_blank" class="whatsapp-float">
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- JavaScript -->
+  <!-- Shared Scripts -->
+  <script src="script.js"></script>
+  
+  <!-- Page-Specific Scripts -->
   <script>
-    // Mobile Menu Toggle
-    document.getElementById('mobile-menu').addEventListener('click', function() {
-      document.getElementById('nav-menu').classList.toggle('active');
-    });
-    
-    // Close menu when clicking outside
-    document.addEventListener('click', function(event) {
-      const menu = document.getElementById('nav-menu');
-      const toggle = document.getElementById('mobile-menu');
-      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
-        menu.classList.remove('active');
-      }
-    });
-    
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('nav-menu').classList.remove('active');
-      });
-    });
-    
-    // Contact Form Submission
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      // Simple validation
-      const requiredFields = this.querySelectorAll('[required]');
-      let isValid = true;
-      
-      requiredFields.forEach(field => {
-        if (!field.value.trim()) {
-          field.style.borderColor = '#e74c3c';
-          isValid = false;
-        } else {
-          field.style.borderColor = '#e0e0e0';
-        }
-      });
-      
-      if (!isValid) {
-        alert('Please fill in all required fields marked with *');
-        return;
-      }
-      
-      // Show success message
-      const submitBtn = this.querySelector('button[type="submit"]');
-      const originalText = submitBtn.innerHTML;
-      
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-      submitBtn.disabled = true;
-      
-      // Simulate API call
-      setTimeout(() => {
-        submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-        submitBtn.style.background = 'var(--color-secondary)';
-        
-        // Show success modal
-        const successModal = document.createElement('div');
-        successModal.style.cssText = `
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0,0,0,0.8);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          z-index: 9999;
-        `;
-        
-        successModal.innerHTML = `
-          <div style="background: white; padding: 50px; border-radius: 15px; max-width: 500px; text-align: center;">
-            <div style="width: 80px; height: 80px; background: var(--color-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
-              <i class="fas fa-check" style="color: white; font-size: 35px;"></i>
-            </div>
-            <h2 style="color: var(--color-primary); margin-bottom: 15px;">Message Sent Successfully!</h2>
-            <p style="color: var(--color-text-light); margin-bottom: 30px;">
-              Thank you for contacting Dahlia Language Centre. We have received your message and will respond within 24 hours.
-            </p>
-            <button onclick="this.closest('div').style.display='none'" style="background: var(--color-primary); color: white; border: none; padding: 12px 35px; border-radius: 10px; cursor: pointer; font-weight: 600;">
-              Close
-            </button>
-          </div>
-        `;
-        
-        document.body.appendChild(successModal);
-        
-        // Reset form after 3 seconds
-        setTimeout(() => {
-          this.reset();
-          submitBtn.innerHTML = originalText;
-          submitBtn.disabled = false;
-          submitBtn.style.background = '';
-          successModal.remove();
-        }, 3000);
-        
-      }, 2000);
-    });
-    
-    // Real-time form validation
-    document.querySelectorAll('#contactForm input, #contactForm select, #contactForm textarea').forEach(field => {
-      field.addEventListener('input', function() {
-        if (this.value.trim()) {
-          this.style.borderColor = '#27AE60';
-        } else {
-          this.style.borderColor = '#e0e0e0';
-        }
-      });
+    initFormHandler('contactForm', {
+      processingText: 'Sending...',
+      successButtonText: 'Message Sent!',
+      successTitle: 'Message Sent Successfully!',
+      successMessage: 'Thank you for contacting Dahlia Language Centre. We have received your message and will respond within 24 hours.'
     });
     
     // FAQ Accordion
-    document.querySelectorAll('.faq-question').forEach(question => {
+    document.querySelectorAll('.faq-question').forEach(function(question) {
       question.addEventListener('click', function() {
-        const answer = this.nextElementSibling;
-        const isVisible = answer.style.display === 'block';
+        var answer = this.nextElementSibling;
+        var isVisible = answer.style.display === 'block';
         
         // Close all other answers
-        document.querySelectorAll('.faq-answer').forEach(ans => {
+        document.querySelectorAll('.faq-answer').forEach(function(ans) {
           ans.style.display = 'none';
           ans.previousElementSibling.querySelector('i').className = 'fas fa-question-circle';
         });
@@ -1042,7 +744,7 @@
     });
     
     // Initialize FAQ answers as hidden
-    document.querySelectorAll('.faq-answer').forEach(answer => {
+    document.querySelectorAll('.faq-answer').forEach(function(answer) {
       answer.style.display = 'none';
     });
   </script>
