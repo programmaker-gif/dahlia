@@ -1,0 +1,13 @@
+{
+  "name": "dahlia-language-centre",
+  "version": "1.0.0",
+  "description": "Dahlia Language Centre website",
+  "scripts": {
+    "test": "jest --verbose",
+    "test:coverage": "jest --coverage --verbose"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}
