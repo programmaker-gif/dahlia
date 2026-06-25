@@ -895,113 +895,136 @@
   <!-- JavaScript -->
   <script>
     // Mobile Menu Toggle
-    document.getElementById('mobile-menu').addEventListener('click', function() {
-      document.getElementById('nav-menu').classList.toggle('active');
-    });
-    
-    // Close menu when clicking outside
-    document.addEventListener('click', function(event) {
-      const menu = document.getElementById('nav-menu');
-      const toggle = document.getElementById('mobile-menu');
-      if (!menu.contains(event.target) && !toggle.contains(event.target)) {
-        menu.classList.remove('active');
+    (function() {
+      var mobileMenu = document.getElementById('mobile-menu');
+      var navMenu = document.getElementById('nav-menu');
+
+      if (mobileMenu && navMenu) {
+        mobileMenu.addEventListener('click', function() {
+          navMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(event) {
+          if (!navMenu.contains(event.target) && !mobileMenu.contains(event.target)) {
+            navMenu.classList.remove('active');
+          }
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            navMenu.classList.remove('active');
+          });
+        });
+      } else {
+        console.warn('Mobile menu elements not found: mobile-menu or nav-menu is missing.');
       }
-    });
-    
-    // Close menu when clicking a link
-    document.querySelectorAll('.nav-menu a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('nav-menu').classList.remove('active');
-      });
-    });
-    
-    // Form Submission
-    document.getElementById('admissionForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      // Simple validation
-      const requiredFields = this.querySelectorAll('[required]');
-      let isValid = true;
-      
-      requiredFields.forEach(field => {
-        if (!field.value.trim()) {
-          field.style.borderColor = '#e74c3c';
-          isValid = false;
-        } else {
-          field.style.borderColor = '#e0e0e0';
-        }
-      });
-      
-      if (!isValid) {
-        alert('Please fill in all required fields marked with *');
+    })();
+
+    // Admission Form Submission
+    (function() {
+      var admissionForm = document.getElementById('admissionForm');
+      if (!admissionForm) {
+        console.warn('Admission form (#admissionForm) not found on page.');
         return;
       }
-      
-      // Show success message
-      const submitBtn = this.querySelector('button[type="submit"]');
-      const originalText = submitBtn.innerHTML;
-      
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
-      submitBtn.disabled = true;
-      
-      // Simulate API call
-      setTimeout(() => {
-        submitBtn.innerHTML = '<i class="fas fa-check"></i> Application Submitted!';
-        submitBtn.style.background = 'var(--color-secondary)';
-        
-        // Show success modal
-        const successModal = document.createElement('div');
-        successModal.style.cssText = `
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0,0,0,0.8);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          z-index: 9999;
-        `;
-        
-        successModal.innerHTML = `
-          <div style="background: white; padding: 50px; border-radius: 15px; max-width: 500px; text-align: center;">
-            <div style="width: 80px; height: 80px; background: var(--color-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
-              <i class="fas fa-check" style="color: white; font-size: 35px;"></i>
-            </div>
-            <h2 style="color: var(--color-primary); margin-bottom: 15px;">Application Successful!</h2>
-            <p style="color: var(--color-text-light); margin-bottom: 30px;">
-              Thank you for your application. Our admission team will contact you within 24-48 hours with further instructions.
-            </p>
-            <button onclick="this.closest('div').style.display='none'" style="background: var(--color-primary); color: white; border: none; padding: 12px 35px; border-radius: 10px; cursor: pointer; font-weight: 600;">
-              Close
-            </button>
-          </div>
-        `;
-        
-        document.body.appendChild(successModal);
-        
-        // Reset form after 3 seconds
-        setTimeout(() => {
-          this.reset();
-          submitBtn.innerHTML = originalText;
-          submitBtn.disabled = false;
-          submitBtn.style.background = '';
-        }, 3000);
-        
-      }, 2000);
-    });
-    
-    // Real-time form validation
-    document.querySelectorAll('#admissionForm input, #admissionForm select').forEach(field => {
-      field.addEventListener('input', function() {
-        if (this.value.trim()) {
-          this.style.borderColor = '#27AE60';
-        } else {
-          this.style.borderColor = '#e0e0e0';
+
+      admissionForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var form = this;
+
+        var requiredFields = form.querySelectorAll('[required]');
+        var isValid = true;
+
+        requiredFields.forEach(function(field) {
+          if (!field.value.trim()) {
+            field.style.borderColor = '#e74c3c';
+            isValid = false;
+          } else {
+            field.style.borderColor = '#e0e0e0';
+          }
+        });
+
+        if (!isValid) {
+          alert('Please fill in all required fields marked with *');
+          return;
         }
+
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (!submitBtn) {
+          console.error('Submit button not found in admission form.');
+          return;
+        }
+        var originalText = submitBtn.innerHTML;
+
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        submitBtn.disabled = true;
+
+        // Simulate API call (replace with real fetch/XHR in production)
+        setTimeout(function() {
+          var success = true; // Simulated result
+
+          if (!success) {
+            submitBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Submission Failed';
+            submitBtn.style.background = '#e74c3c';
+            alert('Sorry, there was an error submitting your application. Please try again or contact us directly.');
+            setTimeout(function() {
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+              submitBtn.style.background = '';
+            }, 3000);
+            return;
+          }
+
+          submitBtn.innerHTML = '<i class="fas fa-check"></i> Application Submitted!';
+          submitBtn.style.background = 'var(--color-secondary)';
+
+          var successModal = document.createElement('div');
+          successModal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:9999;';
+
+          var modalContent = document.createElement('div');
+          modalContent.style.cssText = 'background:white;padding:50px;border-radius:15px;max-width:500px;text-align:center;';
+          modalContent.innerHTML =
+            '<div style="width:80px;height:80px;background:var(--color-secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 30px;">' +
+              '<i class="fas fa-check" style="color:white;font-size:35px;"></i>' +
+            '</div>' +
+            '<h2 style="color:var(--color-primary);margin-bottom:15px;">Application Successful!</h2>' +
+            '<p style="color:var(--color-text-light);margin-bottom:30px;">' +
+              'Thank you for your application. Our admission team will contact you within 24-48 hours with further instructions.' +
+            '</p>';
+
+          var closeBtn = document.createElement('button');
+          closeBtn.textContent = 'Close';
+          closeBtn.style.cssText = 'background:var(--color-primary);color:white;border:none;padding:12px 35px;border-radius:10px;cursor:pointer;font-weight:600;';
+          closeBtn.addEventListener('click', function() {
+            successModal.remove();
+          });
+          modalContent.appendChild(closeBtn);
+          successModal.appendChild(modalContent);
+          document.body.appendChild(successModal);
+
+          setTimeout(function() {
+            form.reset();
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            submitBtn.style.background = '';
+            if (successModal.parentNode) {
+              successModal.remove();
+            }
+          }, 3000);
+        }, 2000);
       });
-    });
+
+      // Real-time form validation
+      admissionForm.querySelectorAll('input, select').forEach(function(field) {
+        field.addEventListener('input', function() {
+          if (this.value.trim()) {
+            this.style.borderColor = '#27AE60';
+          } else {
+            this.style.borderColor = '#e0e0e0';
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
